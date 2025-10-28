@@ -3,7 +3,13 @@
 
 int main(int argc, char* argv[]) {
     if (argc != 2) {
-        std::cerr << "Usage: ./cryption <task_data>" << std::endl;
+        std::cerr << "Usage: ";
+#ifdef _WIN32
+        std::cerr << "cryption.exe";
+#else
+        std::cerr << "./cryption";
+#endif
+        std::cerr << " <task_data>" << std::endl;
         return 1;
     }
     executeCryption(argv[1]);
